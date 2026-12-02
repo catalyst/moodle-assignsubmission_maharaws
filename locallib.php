@@ -1001,6 +1001,7 @@ class assign_submission_maharaws extends assign_submission_plugin {
 
             // If we're not locking user pages, we are not submitting the view, not creating copy.
             // This will leave it unlocked, but leave the access code in place.
+            // phpcs:ignore moodle.Commenting.TodoComment.MissingInfoInline -- Plugin-specific follow-up.
             // TODO: Replace this hack with something more robust. It's an oversight and a security hole, that the
             // access code remains in place in Mahara when you release the page via XML-RPC.
             if ($this->get_config('lock')) {
@@ -1427,7 +1428,11 @@ class assign_submission_maharaws extends assign_submission_plugin {
     public function upgrade(context $oldcontext, stdClass $oldassignment, stdClass $oldsubmission, stdClass $submission, &$log) {
         global $DB;
 
-        $maharadata = unserialize($oldsubmission->data2);
+        $maharadata = unserialize_array($oldsubmission->data2);
+        if ($maharadata === false || !isset($maharadata['id'], $maharadata['url'], $maharadata['title'])) {
+            $log .= get_string('couldnotconvertsubmission', 'mod_assign', $submission->userid);
+            return false;
+        }
 
         $maharasubmission = new stdClass();
         $maharasubmission->viewid = $maharadata['id'];

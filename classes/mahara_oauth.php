@@ -26,6 +26,7 @@
  */
 
 namespace assignsubmission_maharaws;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/oauthlib.php');
